@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>定制化企业实战课程 | 51CTO企业学院</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500&display=swap');
+
+        :root {
+            --primary-red: #ff1445;
+            --text-dark: #1a1a1a;
+            --text-gray: #6c757d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-outfit {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* 毛玻璃核心类 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(255, 20, 69, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(255, 20, 69, 0.12);
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        /* 红色流体光晕 (保留给非红色背景区域) */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,20,69,0.25) 0%, rgba(255,20,69,0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .orb-3 { width: 700px; height: 700px; bottom: -200px; left: 20%; animation-delay: -6s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* 按钮样式 */
+        .btn-primary {
+            background-color: white;
+            color: #ff1445;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-red {
+            background-color: #ff1445;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-red:hover {
+            box-shadow: 0 4px 15px rgba(255, 20, 69, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* 入场动画 */
+        .fade-in-up {
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 课程封面淡红占位色 */
+        .bg-rose-tint {
+            background-color: #e6a7a8;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- 导航栏 - 由 JS 动态加载 -->
+    <div id="navbar-container"></div>
+
+    <!-- Banner -->
+    <section class="pt-32 pb-24 flex flex-col items-center justify-center relative w-full min-h-[450px] lg:min-h-[550px] z-10 glass-panel rounded-b-[2.5rem] rounded-t-none border-x-0 border-t-0 shadow-[0_10px_30px_rgba(255,20,69,0.05)]">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(255,20,69,0.25)_0%,transparent_80%)] pointer-events-none z-[-1]"></div>
+        
+        <div class="max-w-7xl mx-auto text-center z-10 w-full relative pt-10 pb-16 px-6 flex flex-col items-center justify-center fade-in-up">
+                
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-4 tracking-wider">定制化企业实战课程</h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl leading-relaxed">51CTO 企业学院，打造可落地的实战课程</p>
+                <a href="#" class="bg-[#ff1445] text-white hover:shadow-[0_0_20px_rgba(255,20,69,0.4)] transition-all hover:-translate-y-0.5 px-10 py-3.5 rounded-full font-semibold text-lg flex items-center gap-2">立即咨询</a></div>
+    </section>
+
+    <!-- 背景光晕 (在白色区域底部生效) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- 课程亮点 -->
+    <section class="py-24 px-6 relative z-10 overflow-hidden">
+        <!-- 极淡的品牌粉径向渐变背景 -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,20,69,0.04)_0%,transparent_70%)] pointer-events-none z-0"></div>
+        
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-20 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-3 text-gray-900 tracking-wider fade-in-up">— 课程亮点 —</h2>
+                <p class="text-gray-500 text-base md:text-lg">四大核心优势，打造极致学习体验</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12 md:gap-4 lg:gap-8 px-4 relative">
+                
+                <!-- 亮点项 1 -->
+                <div class="flex flex-col items-center text-center flex-1 fade-in-up delay-100 relative z-10 group cursor-default">
+                    <div class="relative w-20 h-20 flex items-center justify-center mb-6">
+                        <!-- 极淡的圆形品牌粉光晕 -->
+                        <div class="absolute inset-0 bg-[#ff1445]/5 rounded-full blur-[10px] group-hover:bg-[#ff1445]/15 group-hover:scale-125 transition-all duration-500"></div>
+                        <i class="fas fa-hammer text-[40px] text-[#ff1445] relative z-10 group-hover:-translate-y-1 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-[22px] font-bold text-[#ff1445] mb-3 tracking-wide group-hover:text-[#e60039] transition-colors duration-300">实战化</h3>
+                    <p class="text-[15px] text-gray-600 leading-relaxed group-hover:text-gray-800 transition-colors duration-300">
+                        实战派名师授课<br>
+                        理论 + 实操双保障
+                    </p>
+                </div>
+                
+                <!-- 分隔圆点 (仅桌面端显示) -->
+                <div class="hidden md:flex items-center justify-center fade-in-up delay-150 relative z-10">
+                    <span class="w-2 h-2 rounded-full bg-[#ff1445]/20"></span>
+                </div>
+                
+                <!-- 亮点项 2 -->
+                <div class="flex flex-col items-center text-center flex-1 fade-in-up delay-200 relative z-10 group cursor-default">
+                    <div class="relative w-20 h-20 flex items-center justify-center mb-6">
+                        <!-- 极淡的圆形品牌粉光晕 -->
+                        <div class="absolute inset-0 bg-[#ff1445]/5 rounded-full blur-[10px] group-hover:bg-[#ff1445]/15 group-hover:scale-125 transition-all duration-500"></div>
+                        <i class="fas fa-layer-group text-[40px] text-[#ff1445] relative z-10 group-hover:-translate-y-1 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-[22px] font-bold text-[#ff1445] mb-3 tracking-wide group-hover:text-[#e60039] transition-colors duration-300">场景化</h3>
+                    <p class="text-[15px] text-gray-600 leading-relaxed group-hover:text-gray-800 transition-colors duration-300">
+                        贴合真实业务场景<br>
+                        解决实际工作痛点
+                    </p>
+                </div>
+                
+                <!-- 分隔圆点 (仅桌面端显示) -->
+                <div class="hidden md:flex items-center justify-center fade-in-up delay-250 relative z-10">
+                    <span class="w-2 h-2 rounded-full bg-[#ff1445]/20"></span>
+                </div>
+                
+                <!-- 亮点项 3 -->
+                <div class="flex flex-col items-center text-center flex-1 fade-in-up delay-300 relative z-10 group cursor-default">
+                    <div class="relative w-20 h-20 flex items-center justify-center mb-6">
+                        <!-- 极淡的圆形品牌粉光晕 -->
+                        <div class="absolute inset-0 bg-[#ff1445]/5 rounded-full blur-[10px] group-hover:bg-[#ff1445]/15 group-hover:scale-125 transition-all duration-500"></div>
+                        <i class="fas fa-chart-line text-[40px] text-[#ff1445] relative z-10 group-hover:-translate-y-1 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-[22px] font-bold text-[#ff1445] mb-3 tracking-wide group-hover:text-[#e60039] transition-colors duration-300">成果化</h3>
+                    <p class="text-[15px] text-gray-600 leading-relaxed group-hover:text-gray-800 transition-colors duration-300">
+                        全周期培训服务<br>
+                        确保培训效果落地
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- 实战专家 -->
+<style>
+    .experts-section {
+        position: relative;
+        overflow: hidden;
+    }
+    .expert-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 32px rgba(255, 20, 69, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .expert-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 20px 60px rgba(255, 20, 69, 0.15), 0 8px 20px rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.85);
+    }
+    .expert-card:nth-child(odd) {
+        transform: rotate(-1deg) translateY(8px);
+    }
+    .expert-card:nth-child(even) {
+        transform: rotate(1deg) translateY(-8px);
+    }
+    .expert-card:nth-child(odd):hover,
+    .expert-card:nth-child(even):hover {
+        transform: translateY(-12px) scale(1.02) rotate(0deg);
+    }
+    .expert-card:nth-child(3n) {
+        transform: rotate(-0.5deg) translateY(4px);
+    }
+    .expert-card:nth-child(3n):hover {
+        transform: translateY(-12px) scale(1.02) rotate(0deg);
+    }
+    .avatar-container {
+        position: relative;
+        width: 180px;
+        height: 180px;
+        margin: 0 auto;
+    }
+    .avatar-shape {
+        width: 100%;
+        height: 100%;
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        overflow: hidden;
+        position: relative;
+        border: 2px solid transparent;
+        background: linear-gradient(white, white) padding-box,
+                    linear-gradient(135deg, #ffb3b3, #ffd4d4, #ffe8e8) border-box;
+        box-shadow: 0 4px 16px rgba(255, 20, 69, 0.12);
+    }
+    .avatar-shape img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .avatar-glow {
+        position: absolute;
+        top: -8px;
+        left: -8px;
+        right: -8px;
+        bottom: -8px;
+        background: radial-gradient(circle, rgba(255, 20, 69, 0.06) 0%, transparent 70%);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        z-index: -1;
+        animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.4; }
+        50% { transform: scale(1.05); opacity: 0.2; }
+    }
+    .expert-name {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: #1a1a1a;
+        letter-spacing: 0.05em;
+    }
+    .expert-tag {
+        display: inline-block;
+        padding: 4px 12px;
+        background: linear-gradient(135deg, rgba(255, 20, 69, 0.1), rgba(255, 107, 138, 0.1));
+        border: 1px solid rgba(255, 20, 69, 0.2);
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: #ff1445;
+        margin-top: 8px;
+    }
+    .expert-highlight {
+        color: #1a1a1a;
+        font-weight: 400;
+    }
+    @media (max-width: 1024px) {
+        .expert-card:nth-child(odd),
+        .expert-card:nth-child(even),
+        .expert-card:nth-child(3n) {
+            transform: none;
+        }
+        .expert-card:nth-child(odd):hover,
+        .expert-card:nth-child(even):hover,
+        .expert-card:nth-child(3n):hover {
+            transform: translateY(-12px) scale(1.02);
+        }
+    }
+</style>
+
+<section class="experts-section py-20 px-6 relative z-10">
+    <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center mb-16 fade-in-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-wider mb-3">— 实战专家 —</h2>
+            <p class="text-gray-500 text-lg md:text-xl">汇聚行业顶尖讲师与实战派顾问</p>
+        </div>
+        
+        <!-- 错落式网格布局 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 fade-in-up delay-100">
+            
+            <!-- 专家1 - 殷老师 -->
+            <div class="expert-card rounded-2xl overflow-hidden">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像1.png" alt="殷老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">殷老师</h4>
+                    <span class="expert-tag">盘如科技技术VP</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">前阿里云技术总监</span>，多年云架构与企业级技术管理经验。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家2 - 齐老师 -->
+            <div class="expert-card rounded-2xl overflow-hidden lg:translate-y-12">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像2.png" alt="齐老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">齐老师</h4>
+                    <span class="expert-tag">原京东金融架构师</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">原工商银行高级工程师</span>，金融科技领域资深专家。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家3 - 黄老师 -->
+            <div class="expert-card rounded-2xl overflow-hidden">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像3.png" alt="黄老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">黄老师</h4>
+                    <span class="expert-tag">Agently.tech AI负责人</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">原美团高级产品经理</span>，AI产品设计与应用专家。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家4 - 李老师 -->
+            <div class="expert-card rounded-2xl overflow-hidden lg:translate-y-8">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像4.png" alt="李老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">李老师</h4>
+                    <span class="expert-tag">原百度资深产品专家</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">12年大数据平台经验</span>，数据产品与技术专家。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家5 - 王老师 -->
+            <div class="expert-card rounded-2xl overflow-hidden">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像5.png" alt="王老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">王老师</h4>
+                    <span class="expert-tag">前阿里技术总监</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">15年云计算架构经验</span>，企业级架构与云原生专家。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家6 - 张老师 -->
+            <div class="expert-card rounded-2xl overflow-hidden lg:translate-y-12">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像6.png" alt="张老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">张老师</h4>
+                    <span class="expert-tag">腾讯高级数据科学家</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">专注推荐系统与机器学习</span>，数据科学领域资深专家。
+                    </p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+    <!-- 热门实战课程 -->
+    <section class="py-16 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-3 text-gray-900 tracking-wider fade-in-up">— 热门实战课程 —</h2>
+                <p class="text-gray-500 text-base md:text-lg">精选前沿技术，助力业务快速突破</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-in-up delay-100">
+                <!-- 8门实战课程 + 4个重复 -->
+                <!-- 课程1: 业技融合训练营 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_1.png" alt="业技融合训练营" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">业技融合训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">以真实项目演练，统一业务目标，明确业务与科技的职责与流程，破解业务与技术隔阂，培养复合型人才。</p>
+                    </div>
+                </div>
+                <!-- 课程2: 数字化运营体系培养 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_2.png" alt="数字化运营体系培养" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">数字化运营体系培养</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">聚焦银行运营数字化转型，从总行策略到一线实战，打通客户洞察、场景经营、私域运营与数据驱动，系统赋能业务增长。</p>
+                    </div>
+                </div>
+                <!-- 课程3: 自智网络实战训练营 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_3.png" alt="自智网络实战训练营" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">自智网络实战训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">围绕运营商网络自治化建设，以现网场景实战演练，强化 L3-L4 级自智能力落地，打造懂网络、会运营、能落地的自智网络专业人才。</p>
+                    </div>
+                </div>
+                <!-- 课程4: 政企DICT人才实战 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_4.png" alt="政企DICT人才实战" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">政企DICT人才实战</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">聚焦运营商政企项目全流程实战，覆盖方案设计、交付落地、客户运营全环节，产出可复用DICT解决方案，提升一线政企拓展与交付能力。</p>
+                    </div>
+                </div>
+
+                <!-- 课程5: 项目经理能力提升 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_5.png" alt="项目经理能力提升" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">项目经理能力提升</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">围绕项目经理能力模型，通过测评找短板，IDP 计划定目标，围绕项目管理全流程，构建项目管理工具箱，全面提升项目管理能力。</p>
+                    </div>
+                </div>
+                <!-- 课程6: AI产品经理训练营 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_6.png" alt="AI产品经理训练营" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">AI产品经理训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">聚焦AI时代下的产品经理能力要求，采用案例教学+现场实战+48小时黑客松形式，聚焦业务痛点，产出AI产品解决方案与原型设计。</p>
+                    </div>
+                </div>
+                <!-- 课程7: 网络安全实战训练营 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_7.png" alt="网络安全实战训练营" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">网络安全实战训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">针对运营商云网、数据及业务安全风险，通过攻防演练与合规实操，强化安全防护与应急处置能力，筑牢运营商数字化安全防线。</p>
+                    </div>
+                </div>
+                <!-- 课程8: AI大赛实战训练营 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_8.png" alt="AI大赛实战训练营" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">AI大赛实战训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">以内部AI平台创新应用为核心，以赛促学、以练促用，全程导师辅导，产出可落地AI提示词和智能体，培养兼具业务成效与AI应用能力的复合型人才。</p>
+                    </div>
+                </div>
+
+                <!-- 重复课程1-4 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_1.png" alt="业技融合训练营" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">业技融合训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">以真实项目演练，统一业务目标，明确业务与科技的职责与流程，破解业务与技术隔阂，培养复合型人才。</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_2.png" alt="数字化运营体系培养" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">数字化运营体系培养</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">聚焦银行运营数字化转型，从总行策略到一线实战，打通客户洞察、场景经营、私域运营与数据驱动，系统赋能业务增长。</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_3.png" alt="自智网络实战训练营" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">自智网络实战训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">围绕运营商网络自治化建设，以现网场景实战演练，强化 L3-L4 级自智能力落地，打造懂网络、会运营、能落地的自智网络专业人才。</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_4.png" alt="政企DICT人才实战" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">政企DICT人才实战</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">聚焦运营商政企项目全流程实战，覆盖方案设计、交付落地、客户运营全环节，产出可复用DICT解决方案，提升一线政企拓展与交付能力。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部联络 Banner -->
+    <section class="py-12 relative overflow-hidden bg-white z-10 border-t border-gray-50">
+        <!-- 品牌浅粉到纯白的柔和径向渐变 -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgba(255,20,69,0.05)_0%,transparent_60%)] pointer-events-none z-0"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-center relative z-10 gap-10 md:gap-16">
+            <!-- 左侧：大图标 -->
+            <div class="w-28 h-28 md:w-32 md:h-32 relative flex items-center justify-center flex-shrink-0 group cursor-default">
+                <div class="absolute inset-0 bg-[#ff1445]/10 rounded-full blur-[20px] group-hover:bg-[#ff1445]/20 transition-colors duration-500"></div>
+                <i class="fas fa-laptop-code text-[64px] md:text-[72px] text-[#ff1445] relative z-10 group-hover:scale-110 transition-transform duration-500"></i>
+            </div>
+            
+            <!-- 右侧：文字内容 + 按钮 -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <h3 class="text-[24px] md:text-[28px] font-bold text-gray-900 tracking-wide mb-2">
+                    联系学习顾问定制<span class="text-[#ff1445]">专属实战课程</span>
+                </h3>
+                <p class="text-[14px] md:text-[15px] text-gray-500 tracking-wide mb-6">
+                    免费获取企业专属学习计划，专业顾问 1 对 1 服务
+                </p>
+                
+                <a href="#" class="bg-[#ff1445] text-white px-10 py-3 rounded-full font-bold text-[16px] shadow-[0_4px_12px_rgba(255,20,69,0.2)] hover:shadow-[0_8px_20px_rgba(255,20,69,0.3)] hover:bg-[#e60039] transition-all duration-300 hover:-translate-y-0.5 inline-flex items-center justify-center gap-2 group">
+                    立即联系
+                    <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-300"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#ff1445] pt-12 pb-6 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 mb-8 text-white">
+            <!-- 售前咨询 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">售前咨询</h5>
+                <p class="text-2xl font-bold mb-2">400-101-1651 (转2)</p>
+                <p class="text-xs text-white/80">周一至周五 10:00-19:00</p>
+            </div>
+            
+            <!-- 商务合作 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">商务合作</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">招商合作</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">师资合作</a></li>
+                </ul>
+            </div>
+            
+            <!-- 友情链接 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">友情链接</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO官网</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO学堂</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO博客</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO精培</a></li>
+                </ul>
+            </div>
+            
+            <!-- 关于我们 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">关于我们</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="about.html" class="text-white/90 hover:text-white transition-colors">公司介绍</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">加入我们</a></li>
+                </ul>
+            </div>
+            
+            <!-- 联系我们 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">联系我们</h5>
+                <div class="text-xs text-white/90 space-y-1 leading-relaxed">
+                    <p class="font-medium text-white">北京无忧创想信息技术有限公司</p>
+                    <p>地址：北京市海淀区中关村南一条甲一号ECO中科爱克大厦6-7层</p>
+                    <p>邮编：100190</p>
+                    <p>联系电话：010-68476636</p>
+                    <p class="font-medium text-white mt-2">无忧创想（武汉）信息技术有限公司</p>
+                    <p>地址：湖北省武汉市洪山区关山大道111号光谷时代广场A座1002</p>
+                    <p>邮编：430074</p>
+                    <p>联系电话：027-59533557</p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-xs text-white/70 pt-6 border-t border-white/30">
+            Copyright © 2005-2025 51CTO.com 版权所有京ICP证060544号京ICP备09067568号京公网安备 110108002980号
+        </div>
+    </footer>
+    <!-- 加载共享导航栏 -->
+    <script src="js/navbar-data.js"></script>
+    <script src="js/navbar-loader.js"></script>
+
+    <!-- 右下角悬浮操作栏 -->
+    <div class="fixed right-6 bottom-10 z-50">
+        <div class="bg-white/80 backdrop-blur-xl rounded-full shadow-[0_8px_30px_rgba(255,20,69,0.08)] flex flex-col items-center w-[76px] pb-2.5 pt-2.5 border border-white/60">
+            <!-- 顾问头像 -->
+            <div class="w-12 h-12 rounded-full p-[2px] bg-gradient-to-b from-[#ff1445]/30 to-[#ff1445]/5 mb-1.5 cursor-pointer hover:scale-105 transition-transform shadow-sm relative group">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?fm=jpg&q=80&w=100&h=100&fit=crop" alt="顾问" class="w-full h-full rounded-full border-2 border-white object-cover">
+            </div>
+            
+            <!-- 电话 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="fas fa-phone-alt text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">电话咨询</span>
+            </a>
+            
+            <!-- 微信 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="far fa-comment-dots text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">微信咨询</span>
+            </a>
+            
+            <!-- 演示 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="fas fa-desktop text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">预约演示</span>
+            </a>
+            
+            <!-- 资料 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="far fa-file-alt text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">领取资料</span>
+            </a>
+            
+            <!-- 回到顶部 -->
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex flex-col items-center justify-center w-10 h-10 mt-2 bg-[#ff1445]/5 hover:bg-[#ff1445] text-[#ff1445] hover:text-white rounded-full transition-colors">
+                <i class="fas fa-arrow-up text-[16px]"></i>
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

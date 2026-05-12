@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>51CTO企业学院 - 首页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #ff1445;
+            --text-dark: #1a1a1a;
+            --text-gray: #6c757d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F8F9FA 0%, #ffffff 50%, #f5f5f5 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-outfit {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* 毛玻璃核心类 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(255, 20, 69, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(255, 20, 69, 0.12);
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        /* 红色流体光晕 */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,20,69,0.25) 0%, rgba(255,20,69,0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+            animation: orbFloat 10s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 600px; height: 600px; top: -100px; left: -100px; animation-delay: 0s; }
+        .orb-2 { width: 500px; height: 500px; top: 40%; right: -50px; background: radial-gradient(circle, rgba(255,138,159,0.3) 0%, rgba(255,20,69,0) 70%); animation-delay: -3s; }
+        .orb-3 { width: 700px; height: 700px; bottom: -200px; left: 20%; animation-delay: -6s; }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* 按钮样式 */
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(255, 20, 69, 0.4);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.5s ease;
+        }
+
+        .btn-primary:hover::after {
+            left: 150%;
+        }
+
+        /* 渐变文字 */
+        .text-gradient {
+            background: linear-gradient(135deg, #ff1445 0%, #ff8a9f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 入场动画 */
+        .fade-in-up {
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+        .line-clamp-4 {
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+        
+        /* 隐藏滚动条但保留滚动功能 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen"> 
+
+    <!-- 背景光晕 -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- 导航栏 - 由 JS 动态加载 -->
+    <div id="navbar-container"></div>
+
+    <!-- Banner -->
+    <section class="pt-32 pb-24 flex flex-col items-center justify-center relative w-full min-h-[450px] lg:min-h-[550px] z-10 glass-panel rounded-b-[2.5rem] rounded-t-none border-x-0 border-t-0 shadow-[0_10px_30px_rgba(255,20,69,0.05)]">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(255,20,69,0.25)_0%,transparent_80%)] pointer-events-none z-[-1]"></div>
+        
+        <div class="max-w-6xl mx-auto text-center z-10 w-full relative pt-10 pb-16 px-6">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-6 tracking-wider fade-in-up">数智化人才发展解决方案领导者</h1>
+            <p class="text-xl md:text-2xl text-gray-600 text-center font-medium fade-in-up delay-100 mb-8">2000 + 企业的数智化人才培养伙伴</p>
+        </div>
+        
+                        <!-- 3 Cards Overlapping Bottom -->
+        <div class="absolute -bottom-16 left-0 right-0 w-full px-6 z-20 fade-in-up delay-200">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between gap-6 items-stretch">
+                    <!-- Card 1 -->
+                    <div class="flex-1 bg-white rounded-2xl py-6 px-6 md:px-8 text-center hover:-translate-y-2 transition-all cursor-pointer group shadow-sm hover:shadow-xl flex flex-col items-center justify-center">
+                        <div class="text-[#ff1445] text-3xl mb-4 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-broadcast-tower"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-gray-800 mb-3 tracking-wider group-hover:text-[#ff1445] transition-colors">运营商</h3>
+                        <p class="text-gray-600 font-medium text-[13px] md:text-sm leading-relaxed tracking-wide">运营商数智人才建设实战伙伴</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="flex-1 bg-white rounded-2xl py-6 px-6 md:px-8 text-center hover:-translate-y-2 transition-all cursor-pointer group shadow-sm hover:shadow-xl flex flex-col items-center justify-center">
+                        <div class="text-[#ff1445] text-3xl mb-4 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-gray-800 mb-3 tracking-wider group-hover:text-[#ff1445] transition-colors">金融业</h3>
+                        <p class="text-gray-600 font-medium text-[13px] md:text-sm leading-relaxed tracking-wide">金融合规人才赋能专家</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="flex-1 bg-white rounded-2xl py-6 px-6 md:px-8 text-center hover:-translate-y-2 transition-all cursor-pointer group shadow-sm hover:shadow-xl flex flex-col items-center justify-center">
+                        <div class="text-[#ff1445] text-3xl mb-4 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-gray-800 mb-3 tracking-wider group-hover:text-[#ff1445] transition-colors">其他国央企</h3>
+                        <p class="text-gray-600 font-medium text-[13px] md:text-sm leading-relaxed tracking-wide">国央企人才体系落地服务商</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+                            <!-- 产品服务体系 -->
+    <section class="pt-32 pb-16 px-6 relative z-0">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-wider mb-3">— 产品服务体系 —</h2>
+                <p class="text-gray-500 text-base md:text-lg">全方位赋能企业数智化转型</p>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-6 fade-in-up delay-100 items-stretch">
+                <!-- 左侧大卡片 (主卡片) -->
+                <div class="lg:w-1/2 rounded-2xl p-10 lg:px-12 lg:py-16 flex flex-col items-center justify-center text-center transition-all cursor-pointer group bg-[#FFF0F0] border border-[#E6212A]/10 shadow-[0_4px_8px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-[0_6px_12px_rgba(0,0,0,0.1)] overflow-hidden relative z-10 min-h-[420px]">
+                    <!-- 背景装饰 -->
+                    <div class="absolute right-0 bottom-0 text-[180px] text-[#E6212A] opacity-5 -z-10 group-hover:scale-110 group-hover:opacity-10 transition-all duration-500 transform translate-x-1/4 translate-y-1/4">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    
+                    <div class="w-24 h-24 rounded-full bg-[#FFE6E6] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-chalkboard-teacher text-5xl text-[#E6212A]"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold mb-4 text-[#E6212A]">实战培训</h3>
+                    <p class="text-gray-600 text-base leading-relaxed mb-6">训战结合<br>以业务成果为导向的人才培养模式</p>
+                    <a href="course.html" class="inline-flex items-center justify-center gap-2 text-white font-semibold bg-gradient-to-r from-[#ff1445] to-[#ff6b8a] transition-all w-max rounded-full px-6 py-2.5 text-sm shadow-lg hover:shadow-xl hover:scale-105 mt-auto">
+                        了解更多 <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+                
+                <!-- 右侧两个小卡片 -->
+                <div class="lg:w-1/2 flex flex-col gap-6">
+                    <div class="rounded-2xl p-8 md:p-10 flex items-center text-left transition-all flex-1 cursor-pointer group bg-gradient-to-b from-[#FFF8F8] to-[#FFF0F0] shadow-[0_4px_8px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-[0_6px_12px_rgba(0,0,0,0.1)] overflow-hidden relative z-10 gap-6 min-h-[200px]">
+                        <!-- 背景装饰 -->
+                        <div class="absolute right-0 bottom-0 text-[120px] text-[#E6212A] opacity-5 -z-10 group-hover:scale-110 group-hover:opacity-10 transition-all duration-500 transform translate-x-1/4 translate-y-1/4">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        
+                        <div class="w-20 h-20 rounded-full bg-[#FFF5F5] flex-shrink-0 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-laptop-code text-4xl text-[#E6212A]"></i>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-[#E6212A] mb-2">在线学习平台</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-4">企业级智能学习底座<br>测学评一体化</p>
+                            <a href="#" class="inline-flex items-center justify-center gap-2 text-white font-semibold bg-gradient-to-r from-[#ff1445] to-[#ff6b8a] transition-all w-max rounded-full px-5 py-2 text-xs shadow-md hover:shadow-lg hover:scale-105">
+                                了解更多 <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="rounded-2xl p-8 md:p-10 flex items-center text-left transition-all flex-1 cursor-pointer group bg-gradient-to-b from-[#FFF8F8] to-[#FFF0F0] shadow-[0_4px_8px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-[0_6px_12px_rgba(0,0,0,0.1)] overflow-hidden relative z-10 gap-6 min-h-[200px]">
+                        <!-- 背景装饰 -->
+                        <div class="absolute right-0 bottom-0 text-[120px] text-[#E6212A] opacity-5 -z-10 group-hover:scale-110 group-hover:opacity-10 transition-all duration-500 transform translate-x-1/4 translate-y-1/4">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        
+                        <div class="w-20 h-20 rounded-full bg-[#FFF5F5] flex-shrink-0 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-chart-pie text-4xl text-[#E6212A]"></i>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-[#E6212A] mb-2">人才咨询</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-4">数智化人才全链条咨询<br>从标准到落地</p>
+                            <a href="#" class="inline-flex items-center justify-center gap-2 text-white font-semibold bg-gradient-to-r from-[#ff1445] to-[#ff6b8a] transition-all w-max rounded-full px-5 py-2 text-xs shadow-md hover:shadow-lg hover:scale-105">
+                                了解更多 <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实战课程 -->
+    <section class="py-16 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-wider mb-3">— 实战项目课程 —</h2>
+                <p class="text-gray-500 text-base md:text-lg">贴合业务场景，解决实际痛点</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-in-up delay-100">
+                <!-- Card 1 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_1.png?v=3" alt="实战项目封面" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">业技融合训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">以真实项目演练，统一业务目标，明确业务与科技的职责与流程，破解业务与技术隔阂，培养复合型人才。</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_2.png?v=2" alt="实战项目封面" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">数字化运营体系培养</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">聚焦银行运营数字化转型，从总行策略到一线实战，打通客户洞察、场景经营、私域运营与数据驱动，系统赋能业务增长。</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_3.png?v=3" alt="实战项目封面" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">自智网络实战训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">围绕运营商网络自治化建设，以现网场景实战演练，强化 L3-L4 级自智能力落地，打造懂网络、会运营、能落地的自智网络专业人才。</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_4.png?v=3" alt="实战项目封面" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">政企DICT人才实战</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">聚焦运营商政企项目全流程实战，覆盖方案设计、交付落地、客户运营全环节，产出可复用DICT解决方案，提升一线政企拓展与交付能力。</p>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_5.png?v=2" alt="实战项目封面" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">项目经理能力提升</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">围绕项目经理能力模型，通过测评找短板，IDP 计划定目标，围绕项目管理全流程，构建项目管理工具箱，全面提升项目管理能力。</p>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_6.png?v=3" alt="实战项目封面" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">AI产品经理训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">聚焦AI时代下的产品经理能力要求，采用案例教学+现场实战+48小时黑客松形式，聚焦业务痛点，产出AI产品解决方案与原型设计。</p>
+                    </div>
+                </div>
+                <!-- Card 7 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_7.png?v=3" alt="实战项目封面" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">网络安全实战训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">针对运营商云网、数据及业务安全风险，通过攻防演练与合规实操，强化安全防护与应急处置能力，筑牢运营商数字化安全防线。</p>
+                    </div>
+                </div>
+                <!-- Card 8 -->
+                <div class="rounded-xl overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(255,20,69,0.1)] transition-all duration-300 bg-[#f8f9fa] hover:-translate-y-1 flex flex-col h-full">
+                    <img src="实战项目/course_img_8.png?v=2" alt="实战项目封面" class="h-40 w-full object-cover">
+                    <div class="p-6 flex flex-col items-center text-center flex-1">
+                        <h4 class="text-[17px] font-bold text-[#ff1445] mb-2">AI大赛实战训练营</h4>
+                        <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#ff1445] to-transparent mb-3 rounded-full"></div>
+                        <p class="text-[13px] text-gray-600 leading-relaxed">以内部AI平台创新应用为核心，以赛促学、以练促用，全程导师辅导，产出可落地AI提示词和智能体，培养兼具业务成效与AI应用能力的复合型人才。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10 fade-in-up delay-200">
+                <a href="course.html" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-[#ff1445] to-[#ff6b8a] text-white rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                    更多实战项目课程 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实战专家 - 高级视觉设计版 -->
+<style>
+    .experts-section {
+        position: relative;
+        overflow: hidden;
+    }
+    .expert-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 32px rgba(255, 20, 69, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .expert-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 20px 60px rgba(255, 20, 69, 0.15), 0 8px 20px rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.85);
+    }
+    .expert-card:nth-child(odd) {
+        transform: rotate(-1deg) translateY(8px);
+    }
+    .expert-card:nth-child(even) {
+        transform: rotate(1deg) translateY(-8px);
+    }
+    .expert-card:nth-child(odd):hover,
+    .expert-card:nth-child(even):hover {
+        transform: translateY(-12px) scale(1.02) rotate(0deg);
+    }
+    .expert-card:nth-child(3n) {
+        transform: rotate(-0.5deg) translateY(4px);
+    }
+    .expert-card:nth-child(3n):hover {
+        transform: translateY(-12px) scale(1.02) rotate(0deg);
+    }
+    .avatar-container {
+        position: relative;
+        width: 180px;
+        height: 180px;
+        margin: 0 auto;
+    }
+    .avatar-shape {
+        width: 100%;
+        height: 100%;
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        overflow: hidden;
+        position: relative;
+        border: 2px solid transparent;
+        background: linear-gradient(white, white) padding-box,
+                    linear-gradient(135deg, #ffb3b3, #ffd4d4, #ffe8e8) border-box;
+        box-shadow: 0 4px 16px rgba(255, 20, 69, 0.12);
+    }
+    .avatar-shape img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .avatar-glow {
+        position: absolute;
+        top: -8px;
+        left: -8px;
+        right: -8px;
+        bottom: -8px;
+        background: radial-gradient(circle, rgba(255, 20, 69, 0.06) 0%, transparent 70%);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        z-index: -1;
+        animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.4; }
+        50% { transform: scale(1.05); opacity: 0.2; }
+    }
+    .expert-name {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: #1a1a1a;
+        letter-spacing: 0.05em;
+    }
+    .expert-tag {
+        display: inline-block;
+        padding: 4px 12px;
+        background: linear-gradient(135deg, rgba(255, 20, 69, 0.1), rgba(255, 107, 138, 0.1));
+        border: 1px solid rgba(255, 20, 69, 0.2);
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: #ff1445;
+        margin-top: 8px;
+    }
+    .expert-highlight {
+        color: #1a1a1a;
+        font-weight: 400;
+    }
+    .bg-icon {
+        position: absolute;
+        opacity: 0.04;
+        font-size: 120px;
+        color: #ff1445;
+        pointer-events: none;
+        z-index: 0;
+    }
+    .line-decoration {
+        position: absolute;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 20, 69, 0.1), transparent);
+    }
+    @media (max-width: 1024px) {
+        .expert-card:nth-child(odd),
+        .expert-card:nth-child(even),
+        .expert-card:nth-child(3n) {
+            transform: none;
+        }
+        .expert-card:nth-child(odd):hover,
+        .expert-card:nth-child(even):hover,
+        .expert-card:nth-child(3n):hover {
+            transform: translateY(-12px) scale(1.02);
+        }
+    }
+</style>
+
+<section class="experts-section py-20 px-6 relative z-10">
+    <!-- 背景装饰图标 -->
+    
+    <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center mb-16 fade-in-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-wider mb-4">— 实战专家 —</h2>
+            <p class="text-gray-500 text-lg md:text-xl">汇聚行业顶尖讲师与实战派顾问</p>
+        </div>
+        
+        <!-- 错落式网格布局 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 fade-in-up delay-100">
+            
+            <!-- 专家1 - 艾老师 - 算法工程师 -->
+            <div class="expert-card rounded-2xl overflow-hidden">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像1.png" alt="艾老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">艾老师</h4>
+                    <span class="expert-tag">资深算法工程师</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">近2年落地多个大模型实战项目</span>，10年算法经验，专注AI工程化落地。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家2 - 韩老师 - K8s架构师 -->
+            <div class="expert-card rounded-2xl overflow-hidden lg:translate-y-12">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像2.png" alt="韩老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">韩老师</h4>
+                    <span class="expert-tag">资深K8s架构师</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">国内最早K8s布道者</span>，<span class="expert-highlight">全网学员超200万</span>，云原生技术领军人物。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家3 - 齐老师 - 京东架构师 -->
+            <div class="expert-card rounded-2xl overflow-hidden">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像3.png" alt="齐老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">齐老师</h4>
+                    <span class="expert-tag">原京东金融架构师</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">曾主导多个大型系统架构设计</span>，16年研发经验，技术架构专家。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家4 - 李老师 - 百度产品专家 -->
+            <div class="expert-card rounded-2xl overflow-hidden lg:translate-y-8">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像4.png" alt="李老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">李老师</h4>
+                    <span class="expert-tag">原百度资深产品专家</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">12年大数据平台、低代码产品经验</span>，产品设计领域资深专家。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家5 - 王老师 - 阿里技术总监 -->
+            <div class="expert-card rounded-2xl overflow-hidden">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像5.png" alt="王老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">王老师</h4>
+                    <span class="expert-tag">前阿里技术总监</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">15年云计算架构经验</span>，精通分布式系统设计，企业级架构专家。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 专家6 - 张老师 - 腾讯数据科学家 -->
+            <div class="expert-card rounded-2xl overflow-hidden lg:translate-y-12">
+                <div class="p-8 pb-6 relative">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-shape">
+                            <img src="讲师头像/讲师头像6.png" alt="张老师">
+                        </div>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 text-center">
+                    <h4 class="expert-name mb-2">张老师</h4>
+                    <span class="expert-tag">腾讯高级数据科学家</span>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        <span class="expert-highlight">专注推荐系统与机器学习</span>，多项专利发明人，数据科学领域专家。
+                    </p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="text-center mt-16 fade-in-up delay-200">
+            <a href="ai-research.html" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-[#ff1445] to-[#ff6b8a] text-white rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                查看更多专家 <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 关键数据 -->
+    <section class="py-16 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-wider mb-3">— 关键数据 —</h2>
+                <p class="text-gray-500 text-base md:text-lg">实力见证，值得信赖的合作伙伴</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-16 gap-x-4 text-center fade-in-up delay-100">
+                <!-- Row 1 -->
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">3000万+</div>
+                    <div class="text-sm font-medium text-black">注册用户</div>
+                </div>
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">32000+</div>
+                    <div class="text-sm font-medium text-black">原创实战视频课程</div>
+                </div>
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">850万+</div>
+                    <div class="text-sm font-medium text-black">学习用户</div>
+                </div>
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">94万+</div>
+                    <div class="text-sm font-medium text-black">视频总数量</div>
+                </div>
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">12000+</div>
+                    <div class="text-sm font-medium text-black">汇聚技术专家</div>
+                </div>
+                <!-- Row 2 -->
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">300万+</div>
+                    <div class="text-sm font-medium text-black">技术博文</div>
+                </div>
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">25000+</div>
+                    <div class="text-sm font-medium text-black">长期合作国内外企业</div>
+                </div>
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">46万+</div>
+                    <div class="text-sm font-medium text-black">技术题库</div>
+                </div>
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">1800+</div>
+                    <div class="text-sm font-medium text-black">服务高校客户</div>
+                </div>
+                <div>
+                    <div class="text-3xl lg:text-4xl font-bold text-[#E6212A] mb-3 font-outfit">2000+</div>
+                    <div class="text-sm font-medium text-black">技术专题学习路径</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 合作客户 -->
+    <section class="py-16 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-wider mb-3">— 合作客户 —</h2>
+                <p class="text-gray-500 text-base md:text-lg">携手行业标杆，共创数智未来</p>
+            </div>
+            
+            
+            
+                        <style>
+                @keyframes marqueeLeft {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-50%); }
+                }
+                @keyframes marqueeRight {
+                    0% { transform: translateX(-50%); }
+                    100% { transform: translateX(0); }
+                }
+                .marquee-container {
+                    display: flex;
+                    width: 200%;
+                }
+                .marquee-left {
+                    animation: marqueeLeft 180s linear infinite;
+                }
+                .marquee-right {
+                    animation: marqueeRight 200s linear infinite;
+                }
+                .marquee-left-2 {
+                    animation: marqueeLeft 160s linear infinite;
+                }
+                                .marquee-container:hover {
+                    animation-play-state: paused;
+                }
+                .purple-bg-remover {
+                    filter: grayscale(100%) invert(100%) contrast(500%);
+                    mix-blend-mode: multiply;
+                }
+            </style>
+            <div class="relative w-full overflow-hidden mt-10 fade-in-up delay-100 pb-4">
+                                <!-- 第1行 -->
+                <div class="marquee-container marquee-left mb-5">
+
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/CORNING.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/一汽大众.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/三一重工.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/上海交通大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/东风汽车.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国光大银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国国电.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国平安.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国海油.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国科学技术大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国船舶.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/CORNING.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/一汽大众.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/三一重工.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/上海交通大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/东风汽车.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国光大银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国国电.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国平安.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国海油.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国科学技术大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国船舶.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                </div>
+                <!-- 第2行 -->
+                <div class="marquee-container marquee-right mb-5">
+
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中广核.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中移物联网.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/京东.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/京港地铁.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/农业银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/北京奔驰.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/华为.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/华夏航空.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/华晨宝马.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/国家电网.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中国银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中广核.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/中移物联网.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/京东.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/京港地铁.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/农业银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/北京奔驰.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/华为.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/华夏航空.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/华晨宝马.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/国家电网.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                </div>
+                <!-- 第3行 -->
+                <div class="marquee-container marquee-left mb-5">
+
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/国防科技大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/天翼云.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/宁波大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/小米.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/工商银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/广州地铁.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/广汽研究院.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/招商银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/昆仑数智.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/武汉大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/海尔.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/国防科技大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/天翼云.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/宁波大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/小米.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/工商银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/广州地铁.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/广汽研究院.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/招商银行.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/昆仑数智.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/武汉大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/海尔.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                </div>
+                <!-- 第4行 -->
+                <div class="marquee-container marquee-right mb-5">
+
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/滴滴.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/电信.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/百度.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/移动.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/空中交通管理局.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/美的.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/联通.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/腾讯.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/蒙牛.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/重庆大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/长安汽车.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/顺丰.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/滴滴.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/电信.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/百度.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/移动.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/空中交通管理局.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/美的.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/联通.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/腾讯.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/蒙牛.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/重庆大学.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/长安汽车.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                    <div class="flex-none w-[230px] h-[105px] mx-1.5 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300 p-4">
+                        <img src="合作客户logo/顺丰.png" alt="合作客户" class="w-full h-full object-contain mix-blend-multiply" >
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    
+    <!-- 行业研究 & 白皮书 -->
+    <section class="py-24 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-wider mb-3">— 行业研究 & 白皮书 —</h2>
+                <p class="text-gray-500 text-base md:text-lg">洞察行业趋势，引领技术前沿</p>
+            </div>
+            
+            <div class="grid grid-cols-1 xl:grid-cols-[66.66%_1fr] gap-6 fade-in-up delay-100">
+                <!-- 左侧 (主推白皮书) -->
+                <div class="bg-[#e61436] rounded-[24px] p-6 md:p-8 lg:p-10 flex group relative overflow-hidden h-full shadow-lg">
+                    <!-- 内容区 -->
+                    <div class="w-full h-full flex flex-col md:flex-row items-center relative z-10">
+                        <!-- 左侧图片区 -->
+                        <div class="w-full md:w-[45%] flex justify-center mb-8 md:mb-0 relative z-10">
+                            <img src="白皮书资料/白皮书1.png" alt="企业AI人才白皮书" class="w-[180px] md:w-[220px] lg:w-[260px] object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.3)] group-hover:-translate-y-2 transition-transform duration-500 rounded-md">
+                        </div>
+                        
+                        <!-- 右侧文字区 -->
+                        <div class="w-full md:w-[55%] flex flex-col justify-center text-white relative z-10 md:pl-8">
+                            <div class="flex items-center text-[14px] md:text-[15px] mb-4 opacity-95 font-medium tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-white mr-2.5"></span> 年度重磅发布
+                            </div>
+                            
+                            <h3 class="text-3xl md:text-[34px] font-bold mb-6 leading-snug tracking-wide">企业AI人才白皮书：<br>挑战、战略与实践</h3>
+                            
+                            <p class="text-white/90 text-[14px] md:text-[15px] mb-8 line-clamp-3 leading-relaxed">
+                                全面解析企业在AI时代的组织转型挑战，深入探讨AI人才的能力模型与培养战略，为您提供可落地的实战指引与标杆案例，助力企业构建面向未来的组织能力。
+                            </p>
+                            
+                            <button class="bg-white text-[#e61436] px-8 py-3 rounded-full text-[16px] font-bold hover:shadow-lg hover:-translate-y-1 transition-all duration-300 w-max flex items-center gap-2">
+                                立即获取 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧 (横向上下排列) -->
+                <div class="flex flex-col gap-3 h-full">
+                    <!-- 右1 -->
+                    <div class="bg-white shadow-[0_4px_16px_rgba(0,0,0,0.03)] rounded-[16px] p-3 flex flex-row items-center group cursor-pointer hover:shadow-xl transition-all duration-300 border border-gray-100 flex-1 min-h-[90px]">
+                        <div class="w-[70px] md:w-[80px] h-full bg-[#f8f9fa] rounded-xl flex items-center justify-center p-2 mr-4 flex-shrink-0">
+                            <img src="白皮书资料/白皮书2.png" alt="数字化专业人才赋能者" class="w-full h-full object-contain mix-blend-multiply drop-shadow-sm group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex-1 pr-2 py-1">
+                            <h3 class="text-[14px] md:text-[15px] font-bold text-gray-900 mb-1.5 line-clamp-2 leading-snug group-hover:text-[#ff1445] transition-colors">51CTO：数字化专业人才赋能者</h3>
+                            <div class="text-gray-400 text-[11px] flex items-center gap-1.5 font-medium mt-auto">
+                                <i class="fas fa-file-pdf"></i> PDF报告
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 右2 -->
+                    <div class="bg-white shadow-[0_4px_16px_rgba(0,0,0,0.03)] rounded-[16px] p-3 flex flex-row items-center group cursor-pointer hover:shadow-xl transition-all duration-300 border border-gray-100 flex-1 min-h-[90px]">
+                        <div class="w-[70px] md:w-[80px] h-full bg-[#f8f9fa] rounded-xl flex items-center justify-center p-2 mr-4 flex-shrink-0">
+                            <img src="白皮书资料/白皮书1.png" alt="2024中国企业数字化转型洞察报告" class="w-full h-full object-contain mix-blend-multiply drop-shadow-sm group-hover:scale-105 transition-transform duration-500" style="filter: hue-rotate(20deg);">
+                        </div>
+                        <div class="flex-1 pr-2 py-1">
+                            <h3 class="text-[14px] md:text-[15px] font-bold text-gray-900 mb-1.5 line-clamp-2 leading-snug group-hover:text-[#ff1445] transition-colors">2024中国企业数字化转型洞察报告</h3>
+                            <div class="text-gray-400 text-[11px] flex items-center gap-1.5 font-medium mt-auto">
+                                <i class="fas fa-file-pdf"></i> PDF报告
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 右3 -->
+                    <div class="bg-white shadow-[0_4px_16px_rgba(0,0,0,0.03)] rounded-[16px] p-3 flex flex-row items-center group cursor-pointer hover:shadow-xl transition-all duration-300 border border-gray-100 flex-1 min-h-[90px]">
+                        <div class="w-[70px] md:w-[80px] h-full bg-[#f8f9fa] rounded-xl flex items-center justify-center p-2 mr-4 flex-shrink-0">
+                            <img src="白皮书资料/白皮书2.png" alt="金融科技关键岗位人才能力图谱" class="w-full h-full object-contain mix-blend-multiply drop-shadow-sm group-hover:scale-105 transition-transform duration-500" style="filter: hue-rotate(-20deg);">
+                        </div>
+                        <div class="flex-1 pr-2 py-1">
+                            <h3 class="text-[14px] md:text-[15px] font-bold text-gray-900 mb-1.5 line-clamp-2 leading-snug group-hover:text-[#ff1445] transition-colors">金融科技关键岗位人才能力图谱</h3>
+                            <div class="text-gray-400 text-[11px] flex items-center gap-1.5 font-medium mt-auto">
+                                <i class="fas fa-file-pdf"></i> PDF报告
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 flex justify-center fade-in-up delay-200">
+                <a href="#" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-[#ff1445] to-[#ff6b8a] text-white rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                    更多资料获取 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 培训资质 & 荣誉奖项 -->
+    <section class="py-24 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-wider mb-3">培训资质 & 荣誉奖项</h2>
+                <p class="text-gray-500 text-base md:text-lg">权威机构认可，专业实力彰显</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-x-3 md:gap-x-4 gap-y-4 md:gap-y-5 fade-in-up delay-100 max-w-5xl mx-auto">
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">国家高新技术企业</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">工信部新型信息消费示范项目百强</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">工信部人才评价和能力提升承担机构</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">工信部信创人才考试评价机构</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">教育部产学合作协同育人项目单位</div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">北京市高精尖产业技能提升培训机构</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">北京市“专精特新”中小企业</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">工信部信创人才考试评价机构</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">中国企业教育培训普英联盟认证 (ETEA) 单位</div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">华为优选级授权培训合作伙伴</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">华为HarmonyOS授权培训伙伴</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">中国国际人才交流基金会授权培训机构</div>
+                </div>
+                <div class="bg-gradient-to-r from-[#ff1445] to-[#ff7e95] transform -skew-x-[15deg] px-6 py-2.5 shadow-[0_2px_8px_rgba(255,20,69,0.2)] hover:shadow-[0_4px_12px_rgba(255,20,69,0.3)] hover:brightness-105 transition-all duration-300 hover:-translate-y-0.5 cursor-default">
+                    <div class="transform skew-x-[15deg] text-white text-xs md:text-sm font-medium text-center">甲骨文公司 (Oracle) 中国区首家在线培训合作单位</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 资质认证 -->
+    <section class="py-24 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-wider mb-3">— 资质认证 —</h2>
+                <p class="text-gray-500 text-base md:text-lg">多项资质加持，品质服务保障</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 fade-in-up delay-100">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-8 flex flex-col items-center text-center shadow-[0_4px_8px_rgba(0,0,0,0.05)] border border-gray-100 hover:-translate-y-2 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="w-20 h-20 rounded-full bg-[#FFF0F0] flex items-center justify-center text-[#E6212A] text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">ISO 9001</h3>
+                    <p class="text-sm text-gray-500">质量管理体系认证</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-8 flex flex-col items-center text-center shadow-[0_4px_8px_rgba(0,0,0,0.05)] border border-gray-100 hover:-translate-y-2 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="w-20 h-20 rounded-full bg-[#FFF0F0] flex items-center justify-center text-[#E6212A] text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">ISO 27001</h3>
+                    <p class="text-sm text-gray-500">信息安全管理体系认证</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-8 flex flex-col items-center text-center shadow-[0_4px_8px_rgba(0,0,0,0.05)] border border-gray-100 hover:-translate-y-2 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="w-20 h-20 rounded-full bg-[#FFF0F0] flex items-center justify-center text-[#E6212A] text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">网络等级保护</h3>
+                    <p class="text-sm text-gray-500">国家信息安全三级认证</p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-8 flex flex-col items-center text-center shadow-[0_4px_8px_rgba(0,0,0,0.05)] border border-gray-100 hover:-translate-y-2 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 group">
+                    <div class="w-20 h-20 rounded-full bg-[#FFF0F0] flex items-center justify-center text-[#E6212A] text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">人力资源许可</h3>
+                    <p class="text-sm text-gray-500">人力资源服务许可证资质</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#ff1445] pt-12 pb-6 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 mb-8 text-white">
+            <!-- 售前咨询 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">售前咨询</h5>
+                <p class="text-2xl font-bold mb-2">400-101-1651 (转2)</p>
+                <p class="text-xs text-white/80">周一至周五 10:00-19:00</p>
+            </div>
+            
+            <!-- 商务合作 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">商务合作</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">招商合作</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">师资合作</a></li>
+                </ul>
+            </div>
+            
+            <!-- 友情链接 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">友情链接</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO官网</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO学堂</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO博客</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO精培</a></li>
+                </ul>
+            </div>
+            
+            <!-- 关于我们 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">关于我们</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="about.html" class="text-white/90 hover:text-white transition-colors">公司介绍</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">加入我们</a></li>
+                </ul>
+            </div>
+            
+            <!-- 联系我们 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">联系我们</h5>
+                <div class="text-xs text-white/90 space-y-1 leading-relaxed">
+                    <p class="font-medium text-white">北京无忧创想信息技术有限公司</p>
+                    <p>地址：北京市海淀区中关村南一条甲一号ECO中科爱克大厦6-7层</p>
+                    <p>邮编：100190</p>
+                    <p>联系电话：010-68476636</p>
+                    <p class="font-medium text-white mt-4">无忧创想（武汉）信息技术有限公司</p>
+                    <p>地址：湖北省武汉市洪山区关山大道111号光谷时代广场A座1002</p>
+                    <p>邮编：430074</p>
+                    <p>联系电话：027-59533557</p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-xs text-white/70 pt-6 border-t border-white/30">
+            Copyright © 2005-2025 51CTO.com 版权所有京ICP证060544号京ICP备09067568号京公网安备 110108002980号
+        </div>
+    </footer>
+
+
+    <!-- 右下角悬浮操作栏 -->
+    <div class="fixed right-6 bottom-10 z-50">
+        <div class="bg-white/80 backdrop-blur-xl rounded-full shadow-[0_8px_30px_rgba(255,20,69,0.08)] flex flex-col items-center w-[76px] pb-2.5 pt-2.5 border border-white/60">
+            <!-- 顾问头像 -->
+            <div class="w-12 h-12 rounded-full p-[2px] bg-gradient-to-b from-[#ff1445]/30 to-[#ff1445]/5 mb-1.5 cursor-pointer hover:scale-105 transition-transform shadow-sm relative group">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?fm=jpg&q=80&w=100&h=100&fit=crop" alt="顾问" class="w-full h-full rounded-full border-2 border-white object-cover">
+            </div>
+            
+            <!-- 电话 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="fas fa-phone-alt text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">电话咨询</span>
+            </a>
+            
+            <!-- 微信 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="far fa-comment-dots text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">微信咨询</span>
+            </a>
+            
+            <!-- 演示 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="fas fa-desktop text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">预约演示</span>
+            </a>
+            
+            <!-- 资料 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="far fa-file-alt text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">领取资料</span>
+            </a>
+            
+            <!-- 回到顶部 -->
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex flex-col items-center justify-center w-10 h-10 mt-2 bg-[#ff1445]/5 hover:bg-[#ff1445] text-[#ff1445] hover:text-white rounded-full transition-colors">
+                <i class="fas fa-arrow-up text-[16px]"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+        });
+    </script>
+    <script src="js/navbar-data.js"></script>
+    <script src="js/navbar-loader.js"></script>
+<script>const caseData = [
+            {
+                title: "5G人才赋能与数字化转型体系建设",
+                p1: "中国移动通过构建全面的人才标准与评估体系，结合定制化课程资源建设。",
+                p2: "打造了一支适应数字化转型需求的高素质人才队伍。",
+                p3: "系统化的人才梯队建设有效支撑了5G业务的快速发展和组织效能的提升。",
+                image: "case_bg_telecom.png"
+            },
+            {
+                title: "内训师队伍建设与经验萃取项目",
+                p1: "为提升内部知识沉淀与传承效率，中国联通打造了专业的内训师体系。",
+                p2: "通过经验萃取工作坊和授课技巧培训，成功培养了数百名优秀内训师。",
+                p3: "产出了大量贴合业务场景的精品微课资源，实现了组织经验的有效复用。",
+                image: "case_bg_telecom.png"
+            },
+            {
+                title: "云网融合时代岗位任职资格标准重塑",
+                p1: "面对云网融合新战略，中国电信全面升级了技术岗位的任职资格标准。",
+                p2: "通过敏捷工作坊的形式，快速构建了以胜任力为核心的能力模型。",
+                p3: "为人才选拔、培养和晋升提供了科学、客观的评价依据。",
+                image: "case_bg_telecom.png"
+            },
+            {
+                title: "金融科技人才盘点与培养路径规划",
+                p1: "宁波银行携手51CTO开展了全面的人才盘点项目，通过精准的人才测评和能力图谱建设。",
+                p2: "精准识别高潜金融科技人才，全面掌握团队技能现状。",
+                p3: "基于盘点结果，量身定制了学习地图与认证体系，大幅提升了技术团队的实战能力。",
+                image: "case_bg_bank.png"
+            },
+            {
+                title: "数字化关键岗位认证与学习地图落地",
+                p1: "兴业银行深入推进数字化转型，聚焦数据分析、架构设计等关键技术岗位。",
+                p2: "设计了清晰的晋升通道与定级标准手册，规范了人才发展路径。",
+                p3: "配套的认证体系和学习平台有效激发了员工自主学习的热情，加速了复合型人才的涌现。",
+                image: "case_bg_bank.png"
+            }
+        ];
+
+        function renderCaseContent(index) {
+            const data = caseData[index];
+            const contentArea = document.getElementById('case-content-area');
+            const bgImage = document.getElementById('case-bg-image');
+            
+            // 先淡出
+            contentArea.style.opacity = '0';
+            bgImage.style.opacity = '0';
+            
+            setTimeout(() => {
+                contentArea.innerHTML = `
+                    <h3 class="text-[26px] font-bold text-gray-900 mb-8">${data.title}</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-1 h-5 rounded-full bg-[#ff1445] mt-1 shrink-0"></div>
+                            <div>
+                                <p class="text-[15px] text-gray-600 leading-relaxed font-medium">${data.p1}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-1 h-5 rounded-full bg-[#ff1445] mt-1 shrink-0"></div>
+                            <div>
+                                <p class="text-[15px] text-gray-600 leading-relaxed font-medium">${data.p2}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-1 h-5 rounded-full bg-[#ff1445] mt-1 shrink-0"></div>
+                            <div>
+                                <p class="text-[15px] text-gray-600 leading-relaxed font-medium">${data.p3}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                bgImage.src = data.image;
+                
+                // 稍微延迟淡入，确保图片已加载
+                setTimeout(() => {
+                    contentArea.style.opacity = '1';
+                    bgImage.style.opacity = '0.95';
+                }, 50);
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.case-tab');
+            
+            // 初始化渲染第一个
+            if(document.getElementById('case-content-area')) {
+                renderCaseContent(0);
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    const btn = e.currentTarget;
+                    const index = parseInt(btn.getAttribute('data-case'));
+                    
+                    // 移除所有 active 状态
+                    tabs.forEach(t => {
+                        t.className = 'case-tab w-full flex-1 flex items-center justify-center px-6 py-[18px] rounded-xl text-[15px] font-bold transition-all duration-300 bg-[#F4F5F7] text-gray-600 hover:bg-[#EAECEF] hover:text-gray-800 relative';
+                        t.querySelector('.triangle').className = 'triangle hidden md:block absolute -right-[7px] top-1/2 -translate-y-1/2 w-0 h-0 border-y-[8px] border-y-transparent border-l-[8px] border-l-transparent transition-colors duration-300';
+                    });
+                    
+                    // 设置当前为 active
+                    btn.className = 'case-tab w-full flex-1 flex items-center justify-center px-6 py-[18px] rounded-xl text-[15px] font-bold transition-all duration-300 bg-[#ff1445] text-white shadow-[0_4px_12px_rgba(255,20,69,0.3)] relative';
+                    btn.querySelector('.triangle').className = 'triangle hidden md:block absolute -right-[7px] top-1/2 -translate-y-1/2 w-0 h-0 border-y-[8px] border-y-transparent border-l-[8px] border-l-[#ff1445] transition-colors duration-300';
+                    
+                    renderCaseContent(index);
+                });
+            });
+        });</script>
+</body>
+</html>

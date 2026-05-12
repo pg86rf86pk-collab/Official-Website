@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客户案例 | 51CTO企业学院</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500&display=swap');
+
+        :root {
+            --primary-red: #ff1445;
+            --text-dark: #1a1a1a;
+            --text-gray: #6c757d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-outfit {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* 毛玻璃核心类 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(255, 20, 69, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(255, 20, 69, 0.12);
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        /* 红色流体光晕 */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,20,69,0.25) 0%, rgba(255,20,69,0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 600px; height: 600px; top: -100px; left: -100px; animation-delay: 0s; }
+        .orb-2 { width: 500px; height: 500px; top: 40%; right: -50px; background: radial-gradient(circle, rgba(255,138,159,0.3) 0%, rgba(255,20,69,0) 70%); animation-delay: -3s; }
+        .orb-3 { width: 700px; height: 700px; bottom: -200px; left: 20%; animation-delay: -6s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* 按钮样式 */
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(255, 20, 69, 0.4);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.5s ease;
+        }
+
+        .btn-primary:hover::after {
+            left: 150%;
+        }
+
+        /* 渐变文字 */
+        .text-gradient {
+            background: linear-gradient(135deg, #ff1445 0%, #ff8a9f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 入场动画 */
+        .fade-in-up {
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 隐藏滚动条但保留滚动功能 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 行业标签激活状态 */
+        .industry-tab.active {
+            background-color: #ff1445;
+            color: white;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- 背景光晕 -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <!-- 导航栏 - 由 JS 动态加载 -->
+    <div id="navbar-container"></div>
+
+    <!-- Banner -->
+    <section class="pt-32 pb-24 flex flex-col items-center justify-center relative w-full min-h-[450px] lg:min-h-[550px] z-10 glass-panel rounded-b-[2.5rem] rounded-t-none border-x-0 border-t-0 shadow-[0_10px_30px_rgba(255,20,69,0.05)]">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(255,20,69,0.25)_0%,transparent_80%)] pointer-events-none z-[-1]"></div>
+        
+        <div class="max-w-7xl mx-auto text-center z-10 w-full relative pt-10 pb-16 px-6 flex flex-col items-center justify-center fade-in-up">
+                
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-8 tracking-wider">
+                    客户案例
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-3xl leading-snug">
+                    自2005年成立以来，51CTO已与超过25000家国内外企业建立了深度合作，覆盖科技互联网、运营商、金融、能源、制造、医疗、房地产、教育、出版等行业。
+                </p>
+                <a href="#" class="bg-[#ff1445] text-white hover:shadow-[0_0_20px_rgba(255,20,69,0.4)] transition-all hover:-translate-y-0.5 px-10 py-3.5 rounded-full font-semibold text-lg flex items-center gap-2">
+                    成为客户
+                </a></div>
+    </section>
+
+    <!-- 行业筛选标签 -->
+    <section class="relative z-10 py-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="industry-tab active px-6 py-2 rounded-full text-sm font-medium transition-all">全部行业</button>
+                <button class="industry-tab px-6 py-2 rounded-full text-sm font-medium bg-white text-gray-700 hover:text-[#ff1445] transition-all shadow-sm">科技与互联网</button>
+                <button class="industry-tab px-6 py-2 rounded-full text-sm font-medium bg-white text-gray-700 hover:text-[#ff1445] transition-all shadow-sm">运营商</button>
+                <button class="industry-tab px-6 py-2 rounded-full text-sm font-medium bg-white text-gray-700 hover:text-[#ff1445] transition-all shadow-sm">金融业</button>
+                <button class="industry-tab px-6 py-2 rounded-full text-sm font-medium bg-white text-gray-700 hover:text-[#ff1445] transition-all shadow-sm">制造业</button>
+                <button class="industry-tab px-6 py-2 rounded-full text-sm font-medium bg-white text-gray-700 hover:text-[#ff1445] transition-all shadow-sm">央国企</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客户案例卡片 -->
+    <section class="px-6 relative z-10 pb-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 中国移动 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up delay-100">
+                    <div class="h-32 bg-gradient-to-br from-blue-400/70 via-sky-300/70 to-cyan-200/70 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">中国移动</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">中国移动</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            与中国移动达成深度合作，为其集团及各省分公司提供云计算、大数据、5G技术等方向的企业内训服务，累计培训技术人员超过8000人次，助力通信基础设施的数智化转型。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">运营商</span>
+                    </div>
+                </div>
+
+                <!-- 中国联通 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up delay-200">
+                    <div class="h-32 bg-gradient-to-br from-red-400/60 via-rose-300/60 to-pink-200/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Ccircle cx=\'30\' cy=\'30\' r=\'4\'/%3E%3Ccircle cx=\'10\' cy=\'10\' r=\'4\'/%3E%3Ccircle cx=\'50\' cy=\'10\' r=\'4\'/%3E%3Ccircle cx=\'10\' cy=\'50\' r=\'4\'/%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'4\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">中国联通</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">中国联通</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            携手中国联通打造数字化人才梯队，围绕网络重构、AI应用、DevOps等核心领域开展定制化培训，帮助联通在5G时代构建敏捷高效的技术团队。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">运营商</span>
+                    </div>
+                </div>
+
+                <!-- 中国电信 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up delay-300">
+                    <div class="h-32 bg-gradient-to-br from-blue-400/60 via-sky-300/60 to-orange-200/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">中国电信</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">中国电信</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            为中国电信提供全方位的技术赋能方案，涵盖云原生架构、网络安全、物联网等前沿技术领域，累计交付课程超过200门，员工技能通过率达95%以上。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">运营商</span>
+                    </div>
+                </div>
+
+                <!-- 工商银行 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-red-400/60 via-rose-300/60 to-amber-200/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-15" style="background-image: url('data:image/svg+xml,%3Csvg width=\'100\' height=\'100\' viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z\' fill=\'%23ffffff\' fill-opacity=\'0.4\' fill-rule=\'evenodd\'/%3E%3C/svg%3E');"></div>
+                        <span class="text-xl font-bold text-gray-700 relative z-10">中国工商银行</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">中国工商银行</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            与工商银行开展金融科技人才培养合作，聚焦区块链、人工智能风控、分布式系统等方向，为行内科技部门输送了超过3000名数字化专业人才。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">金融业</span>
+                    </div>
+                </div>
+
+                <!-- 建设银行 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-blue-400/60 via-sky-300/60 to-cyan-200/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-15" style="background-image: url('data:image/svg+xml,%3Csvg width=\'52\' height=\'26\' viewBox=\'0 0 52 26\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6h2c0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-lg font-bold text-gray-700 relative z-10">中国建设银行</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">中国建设银行</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            助力建设银行推进"新金融"战略，提供大数据平台、智能运维、容器化部署等技术培训，覆盖全行科技条线，有效支撑了银行核心系统的自主可控改造。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">金融业</span>
+                    </div>
+                </div>
+
+                <!-- 招商银行 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-red-400/60 via-rose-300/60 to-amber-200/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-xl font-bold text-gray-700 relative z-10">招商银行</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">招商银行</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            与招商银行共建金融科技人才发展体系，围绕"掌上生活"、"摩羯智投"等明星产品背后的技术栈，开展敏捷开发、微服务架构等专项培训。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">金融业</span>
+                    </div>
+                </div>
+
+                <!-- 一汽集团 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-gray-400/60 via-gray-300/60 to-red-300/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-15" style="background-image: url('data:image/svg+xml,%3Csvg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M48 0L0 48h48V0z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">一汽集团</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">一汽集团</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            助力一汽集团"数智化"转型，为研发、生产、销售全链条提供工业物联网、智能制造、车联网安全等技术培训，培养智能网联汽车专业人才1500余人。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">制造业</span>
+                    </div>
+                </div>
+
+                <!-- 国家电网 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-green-400/60 via-emerald-300/60 to-cyan-200/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\' fill-rule=\'evenodd\'%3E%3Cpath d=\'M0 40L40 0H20L0 20M40 40V20L20 40\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">国家电网</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">国家电网</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            与国家电网在数字化转型领域深度合作，针对电网调度、智能运维、电力大数据等场景开展专业培训，支撑"数字国网"建设目标的高质量实现。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">央国企</span>
+                    </div>
+                </div>
+
+                <!-- 中国石油 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-red-400/60 via-rose-300/60 to-orange-200/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-15" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">中国石油</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">中国石油</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            为中国石油提供油气行业数字化转型培训方案，涵盖工业互联网、数据治理、AI勘探等技术领域，助力企业实现"智慧油田"战略目标。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">央国企</span>
+                    </div>
+                </div>
+
+                <!-- 华为 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-red-500/60 via-red-400/60 to-gray-400/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">华为</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">华为</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            为华为提供鸿蒙生态、云计算、5G通信等技术培训，累计培养研发工程师5000余人，支撑华为在操作系统、芯片设计等核心技术领域的自主创新。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">科技与互联网</span>
+                    </div>
+                </div>
+
+                <!-- 阿里巴巴 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-orange-400/60 via-amber-300/60 to-yellow-200/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">阿里巴巴</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">阿里巴巴</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            助力阿里巴巴集团构建云原生技术人才梯队，围绕容器技术、微服务架构、大数据平台等方向开展深度培训，为双十一等技术大考提供人才保障。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">科技与互联网</span>
+                    </div>
+                </div>
+
+                <!-- 腾讯 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-blue-500/60 via-blue-400/60 to-cyan-300/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\' fill-rule=\'evenodd\'%3E%3Cpath d=\'M0 40L40 0H20L0 20M40 40V20L20 40\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">腾讯</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">腾讯</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            与腾讯合作开展游戏开发、音视频技术、人工智能等领域的人才培养，覆盖微信、QQ等核心产品技术栈，累计培训技术人员超过6000人。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">科技与互联网</span>
+                    </div>
+                </div>
+
+                <!-- 字节跳动 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-slate-500/60 via-blue-400/60 to-cyan-300/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M48 0L0 48h48V0z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-xl font-bold text-gray-700 relative z-10">字节跳动</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">字节跳动</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            为字节跳动提供推荐算法、音视频处理、高并发架构等技术培训，支撑抖音、今日头条等亿级用户产品的技术演进，培养顶尖算法工程师2000余人。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">科技与互联网</span>
+                    </div>
+                </div>
+
+                <!-- 百度 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-blue-600/60 via-indigo-400/60 to-purple-300/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-15" style="background-image: url('data:image/svg+xml,%3Csvg width=\'52\' height=\'26\' viewBox=\'0 0 52 26\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6h2c0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">百度</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">百度</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            助力百度AI大模型生态建设，提供深度学习、自然语言处理、自动驾驶等前沿技术培训，为百度智能云、萝卜快跑等业务输送核心AI人才。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">科技与互联网</span>
+                    </div>
+                </div>
+
+                <!-- 京东 -->
+                <div class="glass-panel rounded-2xl overflow-hidden fade-in-up">
+                    <div class="h-32 bg-gradient-to-br from-red-500/60 via-red-400/60 to-orange-300/60 flex items-center justify-center p-6 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Ccircle cx=\'30\' cy=\'30\' r=\'4\'/%3E%3Ccircle cx=\'10\' cy=\'10\' r=\'4\'/%3E%3Ccircle cx=\'50\' cy=\'10\' r=\'4\'/%3E%3Ccircle cx=\'10\' cy=\'50\' r=\'4\'/%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'4\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                        <span class="text-2xl font-bold text-gray-700 relative z-10">京东</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-b from-white/80 to-red-50/50">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">京东</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            为京东提供物流科技、智能仓储、供应链数字化等技术培训，覆盖无人仓、无人车等创新业务，助力京东物流成为行业技术标杆。
+                        </p>
+                        <span class="inline-block px-3 py-1 bg-[#ff1445]/10 text-[#ff1445] text-xs rounded-full">科技与互联网</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#ff1445] pt-12 pb-6 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 mb-8 text-white">
+            <!-- 售前咨询 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">售前咨询</h5>
+                <p class="text-2xl font-bold mb-2">400-101-1651 (转2)</p>
+                <p class="text-xs text-white/80">周一至周五 10:00-19:00</p>
+            </div>
+            
+            <!-- 商务合作 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">商务合作</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">招商合作</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">师资合作</a></li>
+                </ul>
+            </div>
+            
+            <!-- 友情链接 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">友情链接</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO官网</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO学堂</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO博客</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">51CTO精培</a></li>
+                </ul>
+            </div>
+            
+            <!-- 关于我们 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">关于我们</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="about.html" class="text-white/90 hover:text-white transition-colors">公司介绍</a></li>
+                    <li><a href="#" class="text-white/90 hover:text-white transition-colors">加入我们</a></li>
+                </ul>
+            </div>
+            
+            <!-- 联系我们 -->
+            <div>
+                <h5 class="font-bold text-sm mb-4">联系我们</h5>
+                <div class="text-xs text-white/90 space-y-1 leading-relaxed">
+                    <p class="font-medium text-white">北京无忧创想信息技术有限公司</p>
+                    <p>地址：北京市海淀区中关村南一条甲一号ECO中科爱克大厦6-7层</p>
+                    <p>邮编：100190</p>
+                    <p>联系电话：010-68476636</p>
+                    <p class="font-medium text-white mt-2">无忧创想（武汉）信息技术有限公司</p>
+                    <p>地址：湖北省武汉市洪山区关山大道111号光谷时代广场A座1002</p>
+                    <p>邮编：430074</p>
+                    <p>联系电话：027-59533557</p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-xs text-white/70 pt-6 border-t border-white/30">
+            Copyright © 2005-2025 51CTO.com 版权所有京ICP证060544号京ICP备09067568号京公网安备 110108002980号
+        </div>
+    </footer>
+
+    <!-- 简单的滚动动画触发脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+
+            // 行业标签切换
+            const tabs = document.querySelectorAll('.industry-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.classList.add('bg-white', 'text-gray-700');
+                    });
+                    tab.classList.add('active');
+                    tab.classList.remove('bg-white', 'text-gray-700');
+                });
+            });
+        });
+    </script>
+    <!-- 加载共享导航栏 -->
+    <script src="js/navbar-data.js"></script>
+    <script src="js/navbar-loader.js"></script>
+
+    <!-- 右下角悬浮操作栏 -->
+    <div class="fixed right-6 bottom-10 z-50">
+        <div class="bg-white/80 backdrop-blur-xl rounded-full shadow-[0_8px_30px_rgba(255,20,69,0.08)] flex flex-col items-center w-[76px] pb-2.5 pt-2.5 border border-white/60">
+            <!-- 顾问头像 -->
+            <div class="w-12 h-12 rounded-full p-[2px] bg-gradient-to-b from-[#ff1445]/30 to-[#ff1445]/5 mb-1.5 cursor-pointer hover:scale-105 transition-transform shadow-sm relative group">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?fm=jpg&q=80&w=100&h=100&fit=crop" alt="顾问" class="w-full h-full rounded-full border-2 border-white object-cover">
+            </div>
+            
+            <!-- 电话 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="fas fa-phone-alt text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">电话咨询</span>
+            </a>
+            
+            <!-- 微信 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="far fa-comment-dots text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">微信咨询</span>
+            </a>
+            
+            <!-- 演示 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="fas fa-desktop text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">预约演示</span>
+            </a>
+            
+            <!-- 资料 -->
+            <a href="#" class="flex flex-col items-center justify-center w-full py-2.5 text-gray-500 hover:text-[#ff1445] transition-colors border-b border-gray-100/50 group">
+                <i class="far fa-file-alt text-[20px] mb-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                <span class="text-[11px] font-medium">领取资料</span>
+            </a>
+            
+            <!-- 回到顶部 -->
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex flex-col items-center justify-center w-10 h-10 mt-2 bg-[#ff1445]/5 hover:bg-[#ff1445] text-[#ff1445] hover:text-white rounded-full transition-colors">
+                <i class="fas fa-arrow-up text-[16px]"></i>
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
